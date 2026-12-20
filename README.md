@@ -2,7 +2,7 @@
 
 A full-stack MERN web application for friends, roommates, and trip groups to track shared expenses, compute accurate integer-paise balances, and settle debts with a simplified payment plan.
 
-> **Repository:** `[TODO: Add public GitHub repository URL before submission]`
+> **Repository:** https://github.com/Aagambot/Expense_Splitter
 
 ---
 
@@ -164,7 +164,12 @@ npm run build
 
 ## AI Development Experience (Code0)
 
-> `[TODO: Add your personal reflection on working with AI/Code0 during the 72-hour build — what sped up development, where manual verification caught edge cases, and what you learned]`
+Using Code0 alongside this build made navigating and planning the codebase noticeably faster:
+
+- **Schema & field-type clarity:** Code0 helped map out the exact MongoDB/Mongoose schemas (`User`, `Group`, `Expense`, `Settlement`) and verify field types and constraints early—especially keeping amounts as integer paise and storing computed `splits` directly on `Expense`.
+- **Tracing read/write API access:** Inspecting endpoints through Code0 clarified which routes perform read-only queries (`GET /groups`, `GET /groups/:id/balances`) versus state mutations (`POST`/`PUT`/`DELETE`), making it straightforward to enforce group-membership (`403`) and creator-only authorization boundaries.
+- **Graph & Functions modes for API integration:** Exploring the repository in Code0's **Graph** and **Functions** views let me trace how request flows connect from Express routes through controllers, `settlementService`, and Mongoose models.
+- **Planning authentication without hunting through files:** When wiring JWT authentication into the API, checking `server/src/app.js` in the **Functions** dependency graph immediately showed every router module mounted on it (`authRoutes`, `groupRoutes`, `expenseRoutes`, `settlementRoutes`). That gave me a clear map of where `authenticate` belonged without needing to scroll through every file one by one.
 
 ### Documented AI-Assisted Tasks (5)
 
