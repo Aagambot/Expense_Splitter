@@ -24,8 +24,6 @@ A full-stack MERN web application for friends, roommates, and trip groups to tra
   - Computes each member's net balance (`totalPaid - totalOwed + settlementsPaid - settlementsReceived`), preserving the zero-sum invariant.
   - Generates a simplified list of payments (`O(n^2 log n)` greedy matching of largest debtor to largest creditor, at most `n - 1` transfers).
   - Records settlements (`POST /api/groups/:id/settlements`) restricted to the payer (`from`) or recipient (`to`), rejecting overpayments above `min(-net[from], net[to])` (`400`).
-- **UI Polish (GSAP + Lenis)**
-  - Smooth scroll via Lenis synced to GSAP's ticker and `ScrollTrigger`, entrance/stagger/scroll-reveal animations (`transform` and `opacity` only), `data-lenis-prevent` on modals, exact-ending balance count-ups, and `prefers-reduced-motion` support via `gsap.matchMedia()`.
 
 ---
 
@@ -158,7 +156,23 @@ npm run build
 
 ## Screenshots / Demo
 
-> `[TODO: Add 2–3 screenshots (Dashboard, Group Detail Expenses/Balances, Settle Up modal) or a short demo video link before submission]`
+### Login
+![Login Page](screenshots/Screenshot%202026-12-20%20153925.png)
+
+### Dashboard
+![Dashboard](screenshots/Screenshot%202026-12-20%20154656.png)
+
+### Group Expenses (Equal & Exact Splits)
+![Group Expenses](screenshots/Screenshot%202026-12-20%20154712.png)
+
+### Group Balances & Simplified Settlement Plan
+![Group Balances](screenshots/Screenshot%202026-12-20%20154731.png)
+
+### Group Members
+![Group Members](screenshots/Screenshot%202026-12-20%20154745.png)
+
+### Record Settlement Modal
+![Record Settlement Modal](screenshots/Screenshot%202026-12-20%20154758.png)
 
 ---
 
@@ -189,10 +203,6 @@ Using Code0 alongside this build made navigating and planning the codebase notic
    - *Task:* Write end-to-end API tests covering auth, group isolation, creator-only edit/delete, split validation, and full settlement to zero.
    - *Independent Verification:* Verified assertions fail on tampered splits/permissions and pass cleanly (`2` suites, `12` tests) against in-memory MongoDB.
    - *Outcome:* Reliable regression safety net before UI work and P1 animation polish.
-5. **GSAP + Lenis Smooth Scroll & Motion Accessibility**
-   - *Task:* Integrate Lenis smooth scroll with GSAP `ScrollTrigger` on a shared ticker, modal open/close transitions, and balance count-up animations.
-   - *Independent Verification:* Verified `gsap.ticker.lagSmoothing(0)` with unmount cleanup, `data-lenis-prevent` on modals, `ScrollTrigger.refresh()` after API renders, and exact final paise values in `BalanceAmount` with `gsap.matchMedia()` for reduced motion.
-   - *Outcome:* Smooth visual polish layered cleanly without altering P0 API or arithmetic behavior.
 
 ---
 
@@ -202,6 +212,4 @@ Using Code0 alongside this build made navigating and planning the codebase notic
 - Supports only `equal` and `exact` splits (no percentage or share-based splits).
 - Single currency (`INR`, stored as integer paise).
 - JWT is stored client-side in `localStorage`, which is simpler than `httpOnly` cookies but exposed to XSS.
-- Greedy settlement produces at most `n - 1` transfers but is not guaranteed to find the NP-hard absolute minimum number of transfers.
 - No pagination on expense lists, and no password reset flow.
-- Group deletion (FR-9) and payer filtering (FR-16) were kept out of the initial milestone per scope prioritization.
